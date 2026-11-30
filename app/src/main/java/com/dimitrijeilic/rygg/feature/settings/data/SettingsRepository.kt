@@ -11,6 +11,7 @@ import com.dimitrijeilic.rygg.core.locale.AppLocaleStore
 import com.dimitrijeilic.rygg.core.ui.theme.ThemeMode
 import com.dimitrijeilic.rygg.core.units.MeasurementSystem
 import com.dimitrijeilic.rygg.feature.map.domain.OffRouteThreshold
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.record.domain.RecordingResolution
 import com.dimitrijeilic.rygg.feature.settings.domain.AppLanguage
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -75,6 +76,28 @@ class SettingsRepository @Inject constructor(
         dataStore.edit { it[OFF_ROUTE_THRESHOLD_KEY] = threshold.name }
     }
 
+    val offlineCoveragePromptDismissed: Flow<Boolean> =
+        dataStore.data.map { it[OFFLINE_COVERAGE_PROMPT_DISMISSED_KEY] ?: false }
+
+    suspend fun setOfflineCoveragePromptDismissed() {
+        dataStore.edit { it[OFFLINE_COVERAGE_PROMPT_DISMISSED_KEY] = true }
+    }
+
+    val waypointsVisible: Flow<Boolean> = dataStore.data.map { it[WAYPOINTS_VISIBLE_KEY] ?: true }
+
+    val waypointSize: Flow<WaypointSize> = dataStore.data.map { prefs ->
+        prefs[WAYPOINT_SIZE_KEY]?.let { name -> WaypointSize.entries.firstOrNull { it.name == name } }
+            ?: WaypointSize.MEDIUM
+    }
+
+    suspend fun setWaypointsVisible(visible: Boolean) {
+        dataStore.edit { it[WAYPOINTS_VISIBLE_KEY] = visible }
+    }
+
+    suspend fun setWaypointSize(size: WaypointSize) {
+        dataStore.edit { it[WAYPOINT_SIZE_KEY] = size.name }
+    }
+
     // Cloud sync preferences. Sync is on by default; files transfer on Wi-Fi by default.
     val syncEnabled: Flow<Boolean> = dataStore.data.map { it[SYNC_ENABLED_KEY] ?: true }
     val syncWifiOnly: Flow<Boolean> = dataStore.data.map { it[SYNC_WIFI_ONLY_KEY] ?: true }
@@ -119,4 +142,7 @@ private val SYNC_WIFI_ONLY_KEY = booleanPreferencesKey("sync_wifi_only")
 private val SYNC_PHOTOS_KEY = booleanPreferencesKey("sync_photos")
 private val OFF_ROUTE_ALERTS_KEY = booleanPreferencesKey("off_route_alerts_enabled")
 private val OFF_ROUTE_THRESHOLD_KEY = stringPreferencesKey("off_route_threshold")
+private val WAYPOINTS_VISIBLE_KEY = booleanPreferencesKey("waypoints_visible")
+private val WAYPOINT_SIZE_KEY = stringPreferencesKey("waypoint_size")
+private val OFFLINE_COVERAGE_PROMPT_DISMISSED_KEY = booleanPreferencesKey("offline_coverage_prompt_dismissed")
 private val BATTERY_PROMPT_SEEN_KEY = booleanPreferencesKey("battery_prompt_seen")

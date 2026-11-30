@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.dimitrijeilic.rygg.core.ui.theme.ThemeMode
 import com.dimitrijeilic.rygg.core.units.MeasurementSystem
 import com.dimitrijeilic.rygg.feature.map.domain.OffRouteThreshold
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.record.domain.RecordingResolution
 import com.dimitrijeilic.rygg.feature.settings.data.SettingsRepository
 import com.dimitrijeilic.rygg.feature.settings.domain.AppLanguage
@@ -31,9 +32,10 @@ class SettingsViewModel @Inject constructor(
     private val appearanceAndRegion = combine(
         settingsRepository.themeMode,
         _selectedLanguage,
-        settingsRepository.measurementSystem
-    ) { themeMode, language, measurementSystem ->
-        AppearanceAndRegion(themeMode, language, measurementSystem)
+        settingsRepository.measurementSystem,
+        settingsRepository.waypointSize
+    ) { themeMode, language, measurementSystem, waypointSize ->
+        AppearanceAndRegion(themeMode, language, measurementSystem, waypointSize)
     }
 
     private val recordingAndSync = combine(
@@ -62,6 +64,7 @@ class SettingsViewModel @Inject constructor(
             themeMode = region.themeMode,
             selectedLanguage = region.language,
             measurementSystem = region.measurementSystem,
+            waypointSize = region.waypointSize,
             syncEnabled = recording.syncEnabled,
             syncWifiOnly = recording.syncWifiOnly,
             syncPhotos = recording.syncPhotos,
@@ -111,6 +114,10 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { settingsRepository.setOffRouteAlertsEnabled(enabled) }
     }
 
+    fun setWaypointSize(size: WaypointSize) {
+        viewModelScope.launch { settingsRepository.setWaypointSize(size) }
+    }
+
     fun setOffRouteThreshold(threshold: OffRouteThreshold) {
         viewModelScope.launch { settingsRepository.setOffRouteThreshold(threshold) }
     }
@@ -123,7 +130,8 @@ class SettingsViewModel @Inject constructor(
 private data class AppearanceAndRegion(
     val themeMode: ThemeMode,
     val language: AppLanguage,
-    val measurementSystem: MeasurementSystem
+    val measurementSystem: MeasurementSystem,
+    val waypointSize: WaypointSize
 )
 
 private data class RecordingAndSync(

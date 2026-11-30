@@ -13,9 +13,11 @@ import com.dimitrijeilic.rygg.feature.library.domain.GpxFileEntry
 import com.dimitrijeilic.rygg.feature.map.data.RouteOverviewRepository
 import com.dimitrijeilic.rygg.feature.map.domain.MapStyleSource
 import com.dimitrijeilic.rygg.feature.map.domain.RouteOverlay
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.offline.data.OfflineRegionRepository
 import com.dimitrijeilic.rygg.feature.offline.domain.RegionBounds
 import com.dimitrijeilic.rygg.feature.offline.domain.RegionStatus
+import com.dimitrijeilic.rygg.feature.settings.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,6 +35,7 @@ class MapViewModel @Inject constructor(
     private val gpxFileEntryRepository: GpxFileEntryRepository,
     private val routeOverviewRepository: RouteOverviewRepository,
     private val offlineRegionRepository: OfflineRegionRepository,
+    private val settingsRepository: SettingsRepository,
     connectivityObserver: ConnectivityObserver,
     mapStyleSource: MapStyleSource,
     savedStateHandle: SavedStateHandle
@@ -62,23 +65,38 @@ class MapViewModel @Inject constructor(
         .map { regions -> regions.filter { it.status == RegionStatus.Complete }.map { it.bounds } }
         .distinctUntilChanged()
 
+    private val regions = combine(focusRegionBounds, completedRegionBounds) { focus, completed ->
+        Regions(focus, completed)
+    }
+
+    private val mapPreferences = combine(
+        settingsRepository.waypointsVisible,
+        settingsRepository.waypointSize,
+        settingsRepository.offlineCoveragePromptDismissed
+    ) { visible, size, coveragePromptDismissed ->
+        MapPreferences(visible, size, coveragePromptDismissed)
+    }
+
     val uiState: StateFlow<MapUiState> =
         combine(
             gpxFileEntryRepository.observeGpxFileEntries(),
             detailedRouteId,
-            focusRegionBounds,
-            completedRegionBounds,
+            regions,
+            mapPreferences,
             connectivityObserver.observeNetwork()
-        ) { entries, detailedId, regionBounds, offlineRegions, network ->
+        ) { entries, detailedId, regions, preferences, network ->
             MapUiState(
                 styleUrl = styleUrl,
                 routes = entries.map { entry ->
                     if (entry.id == detailedId) entry.toDetailedOverlay() else entry.toOverviewOverlay()
                 },
                 focusEntryId = focusEntryId,
-                focusRegionBounds = regionBounds,
-                offlineRegions = offlineRegions,
-                isOnline = network.isOnline
+                focusRegionBounds = regions.focus,
+                offlineRegions = regions.completed,
+                isOnline = network.isOnline,
+                waypointsVisible = preferences.waypointsVisible,
+                waypointSize = preferences.waypointSize,
+                offlineCoveragePromptDismissed = preferences.offlineCoveragePromptDismissed
             )
         }.stateIn(
             scope = viewModelScope,
@@ -88,6 +106,14 @@ class MapViewModel @Inject constructor(
 
     fun onFocusRoute(id: Long) {
         detailedRouteId.value = id
+    }
+
+    fun onDismissOfflineCoveragePrompt() {
+        viewModelScope.launch { settingsRepository.setOfflineCoveragePromptDismissed() }
+    }
+
+    fun onToggleWaypoints() {
+        viewModelScope.launch { settingsRepository.setWaypointsVisible(!uiState.value.waypointsVisible) }
     }
 
     private suspend fun GpxFileEntry.toOverviewOverlay(): RouteOverlay {
@@ -129,6 +155,17 @@ class MapViewModel @Inject constructor(
     )
 }
 
+private data class Regions(
+    val focus: RegionBounds?,
+    val completed: List<RegionBounds>
+)
+
+private data class MapPreferences(
+    val waypointsVisible: Boolean,
+    val waypointSize: WaypointSize,
+    val offlineCoveragePromptDismissed: Boolean
+)
+
 private data class CachedOverview(
     val contentHash: String,
     val fileName: String,
@@ -148,5 +185,8 @@ data class MapUiState(
     val focusEntryId: Long? = null,
     val focusRegionBounds: RegionBounds? = null,
     val offlineRegions: List<RegionBounds> = emptyList(),
-    val isOnline: Boolean = true
+    val isOnline: Boolean = true,
+    val waypointsVisible: Boolean = true,
+    val waypointSize: WaypointSize = WaypointSize.MEDIUM,
+    val offlineCoveragePromptDismissed: Boolean = false
 )

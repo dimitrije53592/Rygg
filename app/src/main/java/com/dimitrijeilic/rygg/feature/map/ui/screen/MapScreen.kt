@@ -49,11 +49,13 @@ import com.dimitrijeilic.rygg.core.ui.utils.rememberLocationGate
 import com.dimitrijeilic.rygg.core.units.UnitFormatter
 import com.dimitrijeilic.rygg.core.units.rememberUnitFormatter
 import com.dimitrijeilic.rygg.feature.map.domain.RouteOverlay
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.map.ui.components.MapToolbar
 import com.dimitrijeilic.rygg.feature.map.ui.components.OfflineCoverageDialog
 import com.dimitrijeilic.rygg.feature.map.ui.components.OfflineStatusChip
 import com.dimitrijeilic.rygg.feature.map.ui.components.RouteMapCanvas
 import com.dimitrijeilic.rygg.feature.map.ui.components.ScaleBar
+import com.dimitrijeilic.rygg.feature.map.ui.components.WaypointsToggleButton
 import com.dimitrijeilic.rygg.feature.map.ui.util.toPuckLocation
 import com.dimitrijeilic.rygg.feature.offline.domain.RegionBounds
 import org.maplibre.compose.camera.CameraPosition
@@ -159,13 +161,23 @@ fun MapScreen(params: MapScreenParams) {
                     focusedRouteId = id
                     trackingRouteId = id
                     params.onFocusRoute(id)
-                }
+                },
+                showWaypoints = params.waypointsVisible,
+                waypointSize = params.waypointSize
             )
 
             ScaleBar(
                 cameraState = cameraState,
                 modifier = Modifier
                     .align(Alignment.TopStart)
+                    .padding(RyggTheme.dimens.commonContentPadding12)
+            )
+
+            WaypointsToggleButton(
+                visible = params.waypointsVisible,
+                onClick = params.onToggleWaypoints,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
                     .padding(RyggTheme.dimens.commonContentPadding12)
             )
 
@@ -197,7 +209,7 @@ fun MapScreen(params: MapScreenParams) {
                     route = trackingRoute,
                     onStart = {
                         locationGate.requestAccess(LocationPurpose.FOLLOW_ROUTE) {
-                            if (trackingRoute.isAvailableOffline(params.offlineRegions)) {
+                            if (params.offlineCoveragePromptDismissed || trackingRoute.isAvailableOffline(params.offlineRegions)) {
                                 params.onStartFollow(trackingRoute.id)
                             } else {
                                 coveragePromptRouteId = trackingRoute.id
@@ -218,13 +230,19 @@ fun MapScreen(params: MapScreenParams) {
     coveragePromptRouteId?.let { routeId ->
         OfflineCoverageDialog(
             isOnline = params.isOnline,
-            onDownload = {
+            onDownload = { dontShowAgain ->
+                if (dontShowAgain) params.onDismissOfflineCoveragePrompt()
                 coveragePromptRouteId = null
                 params.onDownloadMap(routeId)
             },
-            onFollowAnyway = {
+            onFollowAnyway = { dontShowAgain ->
+                if (dontShowAgain) params.onDismissOfflineCoveragePrompt()
                 coveragePromptRouteId = null
                 params.onStartFollow(routeId)
+            },
+            onCancel = { dontShowAgain ->
+                if (dontShowAgain) params.onDismissOfflineCoveragePrompt()
+                coveragePromptRouteId = null
             },
             onDismiss = { coveragePromptRouteId = null }
         )
@@ -324,7 +342,12 @@ data class MapScreenParams(
     val focusRegionBounds: RegionBounds?,
     val offlineRegions: List<RegionBounds>,
     val isOnline: Boolean,
+    val waypointsVisible: Boolean,
+    val waypointSize: WaypointSize,
+    val offlineCoveragePromptDismissed: Boolean,
     val onFocusRoute: (Long) -> Unit,
+    val onToggleWaypoints: () -> Unit,
+    val onDismissOfflineCoveragePrompt: () -> Unit,
     val onStartFollow: (Long) -> Unit,
     val onOpenProfile: () -> Unit,
     val onOpenOfflineMaps: () -> Unit,

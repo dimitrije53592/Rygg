@@ -15,6 +15,7 @@ import com.dimitrijeilic.rygg.feature.map.domain.RouteGeometry
 import com.dimitrijeilic.rygg.feature.map.domain.RouteOverlay
 import com.dimitrijeilic.rygg.feature.map.domain.RouteProgress
 import com.dimitrijeilic.rygg.feature.map.domain.TourSample
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.map.service.RouteFollowingService
 import com.dimitrijeilic.rygg.feature.settings.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,6 +23,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -32,7 +34,7 @@ class RouteFollowingViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val gpxFileEntryRepository: GpxFileEntryRepository,
     private val followingController: RouteFollowingController,
-    settingsRepository: SettingsRepository,
+    private val settingsRepository: SettingsRepository,
     mapStyleSource: MapStyleSource,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -57,6 +59,14 @@ class RouteFollowingViewModel @Inject constructor(
             settingsRepository.offRouteThreshold.collect {
                 offRouteThreshold = it
                 evaluateState()
+            }
+        }
+
+        viewModelScope.launch {
+            combine(settingsRepository.waypointsVisible, settingsRepository.waypointSize) { visible, size ->
+                visible to size
+            }.collect { (visible, size) ->
+                _uiState.update { it.copy(waypointsVisible = visible, waypointSize = size) }
             }
         }
 
@@ -173,6 +183,10 @@ class RouteFollowingViewModel @Inject constructor(
         }
     }
 
+    fun onToggleWaypoints() {
+        viewModelScope.launch { settingsRepository.setWaypointsVisible(!_uiState.value.waypointsVisible) }
+    }
+
     fun setPendingRebearing(pendingRebearing: Boolean) {
         _uiState.update {
             it.copy(pendingRebearing = pendingRebearing)
@@ -216,7 +230,9 @@ data class RouteFollowingUiState(
     val pendingRebearing: Boolean = false,
     val routeFollowingPhase: RouteFollowingPhase = RouteFollowingPhase.InitialLoading,
     val signalLost: Boolean = false,
-    val stoppedExternally: Boolean = false
+    val stoppedExternally: Boolean = false,
+    val waypointsVisible: Boolean = true,
+    val waypointSize: WaypointSize = WaypointSize.MEDIUM
 )
 
 const val PREVIEW_SPEED_METERS_PER_SECOND = 800.0

@@ -4,12 +4,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.dimitrijeilic.rygg.R
 import com.dimitrijeilic.rygg.core.ui.theme.RyggColor
 import com.dimitrijeilic.rygg.core.ui.theme.RyggTheme
 import com.dimitrijeilic.rygg.feature.auth.domain.Discipline
 import com.dimitrijeilic.rygg.feature.map.domain.RouteOverlay
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.map.ui.util.MapLabelFont
 import com.dimitrijeilic.rygg.feature.map.ui.util.PROP_ID
 import com.dimitrijeilic.rygg.feature.map.ui.util.PROP_NAME
@@ -41,7 +44,9 @@ internal fun RouteLayers(
     showPins: Boolean = true,
     onPinClick: (Long) -> Unit = {},
     selectedWaypoint: SelectedWaypoint? = null,
-    onWaypointClick: (SelectedWaypoint) -> Unit = {}
+    onWaypointClick: (SelectedWaypoint) -> Unit = {},
+    showWaypoints: Boolean = true,
+    waypointSize: WaypointSize = WaypointSize.MEDIUM
 ) {
     val allLines = remember(routes) { GeoJsonData.Features(routeLineFeatures(routes)) }
     val focusedLines = remember(routes, focusedRouteId) {
@@ -69,16 +74,17 @@ internal fun RouteLayers(
         GeoJsonData.Features(routeWaypointFeatures(routes.filter { it.id == focusedRouteId }, hidden = selectedWaypoint))
     }
     val focusedWaypointsSource = rememberGeoJsonSource(focusedWaypoints)
-    SymbolLayer(
+    if (showWaypoints) SymbolLayer(
         id = "waypoints-focused",
         source = focusedWaypointsSource,
         iconImage = image(painterResource(R.drawable.ic_map_pin_waypoint)),
-        iconSize = const(0.8f),
+        iconSize = const(waypointSize.iconScale),
         iconAnchor = const(SymbolAnchor.Bottom),
         iconAllowOverlap = const(true),
         iconIgnorePlacement = const(true),
         textField = format(span(feature.get(PROP_NAME).asString())),
         textFont = MapLabelFont,
+        textSize = const(waypointSize.textSize),
         textColor = const(RyggTheme.getColor(RyggColor.TextPrimary)),
         textHaloColor = const(RyggTheme.getColor(RyggColor.SurfaceElevated)),
         textHaloWidth = const(2.dp),
@@ -129,6 +135,20 @@ internal fun RouteLayers(
         )
     }
 }
+
+private val WaypointSize.iconScale: Float
+    get() = when (this) {
+        WaypointSize.SMALL -> 0.45f
+        WaypointSize.MEDIUM -> 0.6f
+        WaypointSize.LARGE -> 0.8f
+    }
+
+private val WaypointSize.textSize: TextUnit
+    get() = when (this) {
+        WaypointSize.SMALL -> 10.sp
+        WaypointSize.MEDIUM -> 12.sp
+        WaypointSize.LARGE -> 16.sp
+    }
 
 private val Discipline.pinRes: Int
     get() = when (this) {

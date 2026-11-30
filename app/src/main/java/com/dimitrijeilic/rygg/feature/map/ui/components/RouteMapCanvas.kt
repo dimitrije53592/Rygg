@@ -17,6 +17,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.dimitrijeilic.rygg.feature.map.domain.RouteOverlay
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import org.maplibre.compose.camera.CameraMoveReason
 import org.maplibre.compose.camera.CameraState
 import org.maplibre.compose.location.BearingWithAccuracy
@@ -44,10 +45,12 @@ internal fun RouteMapCanvas(
     modifier: Modifier = Modifier,
     showPins: Boolean = true,
     onPinClick: (Long) -> Unit = {},
+    showWaypoints: Boolean = true,
+    waypointSize: WaypointSize = WaypointSize.MEDIUM,
     layers: @Composable @MaplibreComposable () -> Unit = {}
 ) {
     var selectedWaypoint by remember(focusedRouteId) { mutableStateOf<SelectedWaypoint?>(null) }
-    val waypoint = selectedWaypoint?.let { selected ->
+    val waypoint = selectedWaypoint?.takeIf { showWaypoints }?.let { selected ->
         routes.firstOrNull { it.id == selected.routeId }?.waypoints?.getOrNull(selected.index)
     }
 
@@ -82,7 +85,9 @@ internal fun RouteMapCanvas(
                 showPins = showPins,
                 onPinClick = onPinClick,
                 selectedWaypoint = selectedWaypoint.takeIf { waypoint != null },
-                onWaypointClick = { selectedWaypoint = it }
+                onWaypointClick = { selectedWaypoint = it },
+                showWaypoints = showWaypoints,
+                waypointSize = waypointSize
             )
             if (puckLocation != null) {
                 LocationPuck(
