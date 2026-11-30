@@ -14,7 +14,7 @@
 }
 
 # Firestore maps these by reflection (toObject / set), so their names and no-arg constructors must survive.
--keep class com.dimitrijeilic.rygg.feature.sync.data.remote.** { *; }
+-keep class com.beyondperception.rygg.feature.sync.data.remote.** { *; }
 
 # Crash stack traces map back to source.
 -keepattributes SourceFile, LineNumberTable

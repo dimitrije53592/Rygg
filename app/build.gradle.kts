@@ -28,13 +28,13 @@ if (isReleaseTaskRequested && !hasReleaseKeystore) {
 }
 
 android {
-    namespace = "com.dimitrijeilic.rygg"
+    namespace = "com.beyondperception.rygg"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.dimitrijeilic.rygg"
+        applicationId = "com.beyondperception.rygg"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
