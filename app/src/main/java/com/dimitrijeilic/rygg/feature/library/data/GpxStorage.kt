@@ -109,10 +109,13 @@ class GpxStorage @Inject constructor(
         output.use { out -> resolve(fileName).inputStream().use { it.copyTo(out) } }
     }
 
-    // Content Uri for a stored .gpx, usable in an ACTION_SEND share. Backed by the
-    // FileProvider declared in the manifest (authority "<packageName>.fileprovider").
-    fun shareUri(fileName: String): Uri =
-        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", resolve(fileName))
+    suspend fun shareUri(fileName: String, displayBaseName: String): Uri = withContext(Dispatchers.IO) {
+        val shareDir = File(context.cacheDir, SHARE_FOLDER_NAME)
+        shareDir.deleteRecursively()
+        shareDir.mkdirs()
+        val copy = resolve(fileName).copyTo(File(shareDir, "$displayBaseName.gpx"), overwrite = true)
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", copy)
+    }
 }
 
 data class StoredFile(
@@ -121,5 +124,6 @@ data class StoredFile(
 )
 
 private const val GPX_FILES_FOLDER_NAME = "trips"
+private const val SHARE_FOLDER_NAME = "shared"
 private const val DEFAULT_BASE_NAME = "recording"
 private const val MAX_BASE_NAME_LENGTH = 60

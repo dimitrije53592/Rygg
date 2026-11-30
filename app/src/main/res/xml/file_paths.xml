@@ -4,4 +4,7 @@
     <files-path
         name="trips"
         path="trips/" />
+    <cache-path
+        name="shared"
+        path="shared/" />
 </paths>
