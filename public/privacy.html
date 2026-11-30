@@ -27,15 +27,15 @@
 
   <section id="en" lang="en">
     <h1>Privacy policy</h1>
-    <p class="meta">Rygg for Android · Effective 16 October 2026</p>
+    <p class="meta">Rygg for Android · Effective 30 November 2026</p>
 
     <p>Rygg is a hiking and outdoor app for importing, recording, following and sharing routes. It
       is built to work offline and on your device first. This policy explains what data the app
       handles and why.</p>
 
     <h2>Data stored on your device</h2>
-    <p>Your route library (GPX files and their statistics), recordings and settings are stored on
-      your phone. If Android backup is on, this data can be included in your Google account's
+    <p>Your route library (GPX files and their statistics), recordings, route photos, downloaded
+      offline map areas and settings are stored on your phone. If Android backup is on, this data can be included in your Google account's
       device backup; sign-in data is never included.</p>
 
     <h2>Location</h2>
@@ -51,6 +51,14 @@
       distance, elevation and dates) are stored in Firebase Cloud Firestore and Cloud Storage under
       your account so they appear on your other devices. You can turn sync off in Settings.</p>
 
+    <h2>Photos</h2>
+    <p>You can attach photos to a route. When you add one, Rygg saves a resized copy (at most
+      2048 pixels on the long edge) inside the app. Making that copy removes the photo's metadata
+      (EXIF), including any GPS position, camera details and the time it was taken; your original
+      photo is not changed. If sync and photo sync are on, these copies are uploaded to Firebase
+      Cloud Storage under your account so they appear on your other devices. Photos are not
+      included in shared route links.</p>
+
     <h2>Shared links</h2>
     <p>When you share a route as a link, a copy of that route is stored so anyone with the link can
       view and save it. Links are hard to guess but are not password-protected; share them only
@@ -61,24 +69,34 @@
       device model, Android version, app language, whether sync is on and how many routes you have,
       linked to an anonymous or account ID. This helps us fix problems.</p>
 
+    <h2>Crash reports</h2>
+    <p>If the app crashes, we receive a crash report through Firebase Crashlytics (Google). It
+      contains the technical details of the error, the app version, device model, Android version
+      and a random installation ID. It does not contain your email address, your routes, your
+      photos or your location. We use crash reports only to find and fix bugs.</p>
+
     <h2>Maps</h2>
-    <p>Map tiles are loaded from MapTiler. Like any web request, this reveals your IP address and
-      the map area being viewed to MapTiler.</p>
+    <p>Map tiles are loaded from OpenFreeMap, including when you download an area for offline use.
+      Like any web request, this reveals your IP address and the map area being viewed to
+      OpenFreeMap. Rygg does not send your account details or recorded tracks to the map
+      provider.</p>
 
     <h2>What we don't do</h2>
     <ul>
-      <li>No advertising and no analytics or tracking SDKs.</li>
+      <li>No advertising, no advertising IDs and no analytics or tracking SDKs. Crash reports
+        (above) are the only diagnostic data we collect automatically.</li>
       <li>We do not sell or rent your data.</li>
     </ul>
 
     <h2>Processors and storage location</h2>
-    <p>Account, sync, sharing and feedback data are processed by Google Firebase; map tiles are
-      served by MapTiler. Their servers may be outside your country. Data is encrypted in
+    <p>Account, sync, photo, sharing, feedback and crash-report data are processed by Google
+      Firebase; map tiles are served by OpenFreeMap. Their servers may be outside your country. Data is encrypted in
       transit.</p>
 
     <h2>Retention and deletion</h2>
     <p>Local data stays until you delete it or uninstall the app. Cloud data stays while your
-      account exists. You can delete your account, all synced routes and shared links in the app
+      account exists. Crash reports are kept by Firebase Crashlytics for up to 90 days. You can
+      delete your account, all synced routes, synced photos and shared links in the app
       (Profile → Delete account), or by emailing
       <a href="mailto:rygg.support@gmail.com">rygg.support@gmail.com</a> from the address
       on the account; we will complete an email request within 30 days. See
@@ -96,15 +114,15 @@
 
   <section id="sr" lang="sr">
     <h1>Politika privatnosti</h1>
-    <p class="meta">Rygg za Android · Važi od 16. oktobra 2026.</p>
+    <p class="meta">Rygg za Android · Važi od 30. novembra 2026.</p>
 
     <p>Rygg je aplikacija za planinarenje i boravak u prirodi za uvoz, snimanje, praćenje i deljenje
       ruta. Napravljena je da radi oflajn i prvenstveno na vašem uređaju. Ova politika objašnjava
       koje podatke aplikacija obrađuje i zašto.</p>
 
     <h2>Podaci na vašem uređaju</h2>
-    <p>Vaša biblioteka ruta (GPX fajlovi i njihova statistika), snimci i podešavanja čuvaju se na
-      telefonu. Ako je Android rezervna kopija uključena, ovi podaci mogu biti deo rezervne kopije
+    <p>Vaša biblioteka ruta (GPX fajlovi i njihova statistika), snimci, fotografije ruta, preuzete
+      oflajn oblasti mape i podešavanja čuvaju se na telefonu. Ako je Android rezervna kopija uključena, ovi podaci mogu biti deo rezervne kopije
       vašeg Google naloga; podaci za prijavu nikada nisu uključeni.</p>
 
     <h2>Lokacija</h2>
@@ -120,6 +138,14 @@
       vašim nalogom kako bi bile dostupne na drugim uređajima. Sinhronizaciju možete isključiti u
       Podešavanjima.</p>
 
+    <h2>Fotografije</h2>
+    <p>Ruti možete dodati fotografije. Kada dodate fotografiju, Rygg u aplikaciji čuva njenu
+      smanjenu kopiju (najviše 2048 piksela po dužoj strani). Pravljenjem kopije uklanjaju se
+      metapodaci fotografije (EXIF), uključujući GPS poziciju, podatke o kameri i vreme snimanja;
+      vaša originalna fotografija se ne menja. Ako su uključene sinhronizacija i sinhronizacija
+      fotografija, ove kopije se otpremaju u Firebase Cloud Storage pod vašim nalogom kako bi bile
+      dostupne na drugim uređajima. Fotografije nisu deo deljenih linkova ruta.</p>
+
     <h2>Deljeni linkovi</h2>
     <p>Kada rutu podelite kao link, čuva se njena kopija kako bi je svako ko ima link mogao da vidi
       i sačuva. Linkove je teško pogoditi, ali nisu zaštićeni lozinkom; delite ih samo sa osobama
@@ -130,24 +156,33 @@
       model uređaja, verziju Androida, jezik aplikacije, da li je sinhronizacija uključena i broj
       ruta, povezano sa anonimnim ID-jem ili ID-jem naloga. To nam pomaže da ispravimo greške.</p>
 
+    <h2>Izveštaji o padu aplikacije</h2>
+    <p>Ako se aplikacija sruši, dobijamo izveštaj o padu preko servisa Firebase Crashlytics
+      (Google). On sadrži tehničke detalje greške, verziju aplikacije, model uređaja, verziju
+      Androida i nasumični ID instalacije. Ne sadrži vašu imejl adresu, rute, fotografije ni
+      lokaciju. Izveštaje koristimo samo za pronalaženje i ispravljanje grešaka.</p>
+
     <h2>Mape</h2>
-    <p>Mape se učitavaju sa MapTiler servisa. Kao i svaki veb zahtev, to MapTiler-u otkriva vašu IP
-      adresu i oblast mape koju gledate.</p>
+    <p>Mape se učitavaju sa OpenFreeMap servisa, uključujući i preuzimanje oblasti za oflajn
+      korišćenje. Kao i svaki veb zahtev, to OpenFreeMap-u otkriva vašu IP adresu i oblast mape koju
+      gledate. Rygg ne šalje podatke o nalogu niti snimljene tragove dobavljaču mapa.</p>
 
     <h2>Šta ne radimo</h2>
     <ul>
-      <li>Bez reklama i bez SDK-ova za analitiku ili praćenje.</li>
+      <li>Bez reklama, bez reklamnih ID-jeva i bez SDK-ova za analitiku ili praćenje. Izveštaji o
+        padu (gore) jedini su dijagnostički podaci koje automatski prikupljamo.</li>
       <li>Ne prodajemo i ne iznajmljujemo vaše podatke.</li>
     </ul>
 
     <h2>Obrađivači i lokacija podataka</h2>
-    <p>Podatke o nalogu, sinhronizaciji, deljenju i povratnim informacijama obrađuje Google
-      Firebase; mape isporučuje MapTiler. Njihovi serveri mogu biti van vaše zemlje. Podaci su
+    <p>Podatke o nalogu, sinhronizaciji, fotografijama, deljenju, povratnim informacijama i
+      izveštajima o padu obrađuje Google Firebase; mape isporučuje OpenFreeMap. Njihovi serveri mogu biti van vaše zemlje. Podaci su
       šifrovani tokom prenosa.</p>
 
     <h2>Čuvanje i brisanje</h2>
     <p>Lokalni podaci ostaju dok ih ne obrišete ili ne deinstalirate aplikaciju. Podaci u oblaku
-      ostaju dok postoji vaš nalog. Nalog, sve sinhronizovane rute i deljene linkove možete
+      ostaju dok postoji vaš nalog. Izveštaje o padu Firebase Crashlytics čuva najviše 90 dana.
+      Nalog, sve sinhronizovane rute, sinhronizovane fotografije i deljene linkove možete
       obrisati u aplikaciji (Profil → Obriši nalog) ili tako što ćete pisati na
       <a href="mailto:rygg.support@gmail.com">rygg.support@gmail.com</a> sa adrese naloga;
       zahtev poslat imejlom završavamo u roku od 30 dana. Pogledajte
