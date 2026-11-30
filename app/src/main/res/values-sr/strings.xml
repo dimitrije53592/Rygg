@@ -6,6 +6,8 @@
     <string name="nav_record">Snimanje</string>
     <string name="map_recenter">Centriraj na moju lokaciju</string>
     <string name="map_compass">Okreni ka severu</string>
+    <string name="map_show_waypoints">Prikaži tačke puta</string>
+    <string name="map_hide_waypoints">Sakrij tačke puta</string>
     <string name="map_tracking_mode">Ruta</string>
     <string name="map_tracking_close">Odbaci</string>
     <string name="map_start_following">Započni praćenje</string>
@@ -77,6 +79,10 @@
     <string name="settings_theme_system">Sistemski podrazumevano</string>
     <string name="settings_theme_light">Svetla</string>
     <string name="settings_theme_dark">Tamna</string>
+    <string name="settings_waypoint_size_title">Veličina tačaka puta na mapi</string>
+    <string name="settings_waypoint_size_small">Male</string>
+    <string name="settings_waypoint_size_medium">Srednje</string>
+    <string name="settings_waypoint_size_large">Velike</string>
     <string name="settings_language_title">Jezik</string>
     <string name="settings_language_english">Engleski</string>
     <string name="settings_language_serbian">Srpski</string>
@@ -187,6 +193,7 @@
     <string name="details_shared_in_library">Ova ruta je već u vašoj biblioteci.</string>
     <string name="details_open_in_library">Otvori u biblioteci</string>
     <string name="details_share_failed">Kreiranje linka za deljenje nije uspelo. Pokušajte ponovo.</string>
+    <string name="details_share_file_failed">Deljenje GPX fajla nije uspelo. Pokušajte ponovo.</string>
     <string name="details_share_file_not_ready">Datoteka rute se još preuzima. Pokušajte ponovo za trenutak.</string>
 
     <!-- Sync -->
@@ -498,4 +505,5 @@
     <string name="map_coverage_message_offline">Niste povezani, a ova oblast nije preuzeta, pa mapa može biti prazna. Navođenje po ruti i snimanje i dalje rade.</string>
     <string name="map_coverage_download">Preuzmi mapu</string>
     <string name="map_coverage_follow_anyway">Prati svejedno</string>
+    <string name="map_coverage_dont_show_again">Ne prikazuj ponovo</string>
 </resources>

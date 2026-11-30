@@ -35,6 +35,7 @@ fun DetailsWrapper(
     val context = LocalContext.current
     val shareFailedMessage = stringResource(R.string.details_share_failed)
     val fileNotReadyMessage = stringResource(R.string.details_share_file_not_ready)
+    val shareFileFailedMessage = stringResource(R.string.details_share_file_failed)
     val fileSavedMessage = stringResource(R.string.details_save_file_done)
     val fileSaveFailedMessage = stringResource(R.string.details_save_file_failed)
     val trimFailedMessage = stringResource(R.string.details_trim_failed)
@@ -60,6 +61,9 @@ fun DetailsWrapper(
 
                 DetailsEvent.FileNotReady ->
                     Toast.makeText(context, fileNotReadyMessage, Toast.LENGTH_SHORT).show()
+
+                DetailsEvent.ShareFileFailed ->
+                    Toast.makeText(context, shareFileFailedMessage, Toast.LENGTH_SHORT).show()
 
                 is DetailsEvent.PickSaveTarget -> launchSaveAs(event.suggestedName)
 

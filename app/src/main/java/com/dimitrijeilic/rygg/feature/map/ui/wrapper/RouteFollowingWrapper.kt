@@ -23,6 +23,7 @@ fun RouteFollowingWrapper(
             setPendingRebearing = viewModel::setPendingRebearing,
             startPreview = viewModel::startPreview,
             onPreviewFinished = viewModel::onPreviewFinished,
+            onToggleWaypoints = viewModel::onToggleWaypoints,
             onExit = onExit
         )
     )

@@ -6,6 +6,8 @@
     <string name="nav_record">Record</string>
     <string name="map_recenter">Center on my location</string>
     <string name="map_compass">Point to north</string>
+    <string name="map_show_waypoints">Show waypoints</string>
+    <string name="map_hide_waypoints">Hide waypoints</string>
     <string name="map_tracking_mode">Route</string>
     <string name="map_tracking_close">Dismiss</string>
     <string name="map_start_following">Start following</string>
@@ -77,6 +79,10 @@
     <string name="settings_theme_system">System default</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_waypoint_size_title">Waypoint size on map</string>
+    <string name="settings_waypoint_size_small">Small</string>
+    <string name="settings_waypoint_size_medium">Medium</string>
+    <string name="settings_waypoint_size_large">Large</string>
     <string name="settings_language_title">Language</string>
     <string name="settings_language_english">English</string>
     <string name="settings_language_serbian">Serbian</string>
@@ -185,6 +191,7 @@
     <string name="details_shared_in_library">This route is already in your library.</string>
     <string name="details_open_in_library">Open in library</string>
     <string name="details_share_failed">Couldn\'t create a share link. Try again.</string>
+    <string name="details_share_file_failed">Couldn\'t share the GPX file. Try again.</string>
     <string name="details_share_file_not_ready">Route file is still downloading. Try again in a moment.</string>
 
     <!-- Sync -->
@@ -506,4 +513,5 @@
     <string name="map_coverage_message_offline">You\'re offline and this area isn\'t downloaded, so the map may be blank. Route guidance and recording still work.</string>
     <string name="map_coverage_download">Download map</string>
     <string name="map_coverage_follow_anyway">Follow anyway</string>
+    <string name="map_coverage_dont_show_again">Don\'t show this again</string>
 </resources>

@@ -52,6 +52,7 @@ import com.dimitrijeilic.rygg.feature.map.ui.components.FollowingStatusBar
 import com.dimitrijeilic.rygg.feature.map.ui.components.MapToolbar
 import com.dimitrijeilic.rygg.feature.map.ui.components.RouteMapCanvas
 import com.dimitrijeilic.rygg.feature.map.ui.components.SignalLostStrip
+import com.dimitrijeilic.rygg.feature.map.ui.components.WaypointsToggleButton
 import com.dimitrijeilic.rygg.feature.map.ui.util.toPuckLocation
 import com.dimitrijeilic.rygg.feature.map.ui.viewmodel.PREVIEW_SPEED_METERS_PER_SECOND
 import com.dimitrijeilic.rygg.feature.map.ui.viewmodel.RouteFollowingPhase
@@ -181,7 +182,9 @@ fun RouteFollowingScreen(
                     puckLocation = puckLocation,
                     cameraState = cameraState,
                     modifier = Modifier.fillMaxSize(),
-                    showPins = false
+                    showPins = false,
+                    showWaypoints = params.uiState.waypointsVisible,
+                    waypointSize = params.uiState.waypointSize
                 )
 
                 Column(
@@ -197,6 +200,15 @@ fun RouteFollowingScreen(
                         SignalLostStrip(onTurnOn = onTurnOnLocation)
                     }
                 }
+
+                WaypointsToggleButton(
+                    visible = params.uiState.waypointsVisible,
+                    onClick = params.onToggleWaypoints,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .statusBarsPadding()
+                        .padding(RyggTheme.dimens.commonContentPadding12)
+                )
 
                 when (params.uiState.routeFollowingPhase) {
                     RouteFollowingPhase.UserFarAway -> {
@@ -322,6 +334,7 @@ data class RouteFollowingScreenParams(
     val setPendingRebearing: (Boolean) -> Unit,
     val startPreview: () -> Unit,
     val onPreviewFinished: () -> Unit,
+    val onToggleWaypoints: () -> Unit,
     val onExit: () -> Unit
 )
 

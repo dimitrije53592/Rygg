@@ -20,6 +20,7 @@ import com.dimitrijeilic.rygg.feature.library.data.local.RouteImageDao
 import com.dimitrijeilic.rygg.feature.library.domain.EntrySource
 import com.dimitrijeilic.rygg.feature.library.domain.GpxFileEntry
 import com.dimitrijeilic.rygg.feature.library.domain.SyncStatus
+import com.dimitrijeilic.rygg.feature.library.domain.exportBaseName
 import com.dimitrijeilic.rygg.feature.sync.data.RouteSyncManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -273,8 +274,9 @@ class GpxFileEntryRepository @Inject constructor(
         routeSyncManager.onRouteChanged(entry.id)
     }
 
-    // Shareable content Uri for an entry's .gpx file (see GpxStorage.shareUri).
-    fun gpxShareUri(entry: GpxFileEntry): Uri = gpxStorage.shareUri(entry.fileName)
+    suspend fun gpxShareUri(entry: GpxFileEntry): Outcome<Uri> = outcomeCatching {
+        gpxStorage.shareUri(entry.fileName, exportBaseName(entry.name))
+    }
 
     // Track paths and waypoints from the GPX file. When the file isn't downloaded yet (a route
     // pulled from another device), fall back to the synced simplified geometry (entry.pathPoints)

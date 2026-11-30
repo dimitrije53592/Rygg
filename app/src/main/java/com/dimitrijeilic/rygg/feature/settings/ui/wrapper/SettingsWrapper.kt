@@ -47,6 +47,7 @@ fun SettingsWrapper(
             uiState = uiState,
             onNavigateBack = onNavigateBack,
             onThemeModeSelected = viewModel::setThemeMode,
+            onWaypointSizeSelected = viewModel::setWaypointSize,
             onLanguageSelected = { language ->
                 viewModel.setLanguage(language)
                 activity?.recreate()

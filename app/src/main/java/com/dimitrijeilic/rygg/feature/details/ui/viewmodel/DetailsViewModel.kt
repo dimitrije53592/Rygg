@@ -144,7 +144,12 @@ class DetailsViewModel @Inject constructor(
                 gpxFileEntryRepository.ensureRouteFileDownloaded(entry.id)
                 _events.send(DetailsEvent.FileNotReady)
             } else {
-                _events.send(DetailsEvent.ShareFile(gpxFileEntryRepository.gpxShareUri(entry), entry.name))
+                val event = when (val outcome = gpxFileEntryRepository.gpxShareUri(entry)) {
+                    is Outcome.Success -> DetailsEvent.ShareFile(outcome.data, entry.name)
+                    is Outcome.Error -> DetailsEvent.ShareFileFailed
+                    Outcome.Loading -> return@launch
+                }
+                _events.send(event)
             }
         }
     }
@@ -222,6 +227,8 @@ sealed interface DetailsEvent {
     data object ShareLinkFailed : DetailsEvent
 
     data object FileNotReady : DetailsEvent
+
+    data object ShareFileFailed : DetailsEvent
 
     data class PickSaveTarget(val suggestedName: String) : DetailsEvent
 

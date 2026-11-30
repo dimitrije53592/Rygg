@@ -40,6 +40,7 @@ import com.dimitrijeilic.rygg.core.ui.theme.ThemeMode
 import com.dimitrijeilic.rygg.core.ui.utils.rememberRyggHaptics
 import com.dimitrijeilic.rygg.core.units.MeasurementSystem
 import com.dimitrijeilic.rygg.feature.map.domain.OffRouteThreshold
+import com.dimitrijeilic.rygg.feature.map.domain.WaypointSize
 import com.dimitrijeilic.rygg.feature.record.domain.RecordingResolution
 import com.dimitrijeilic.rygg.feature.settings.domain.AppLanguage
 import com.dimitrijeilic.rygg.feature.settings.domain.PermissionStatus
@@ -89,6 +90,14 @@ private fun AppearanceSection(params: SettingsScreenParams) {
             selected = params.uiState.themeMode,
             onSelect = params.onThemeModeSelected,
             label = { stringResource(themeModeLabel(it)) }
+        )
+        SectionDivider()
+        SettingLabel(text = stringResource(R.string.settings_waypoint_size_title))
+        RyggSegmentedControl(
+            options = WaypointSize.entries,
+            selected = params.uiState.waypointSize,
+            onSelect = params.onWaypointSizeSelected,
+            label = { stringResource(it.labelRes) }
         )
     }
 }
@@ -354,6 +363,7 @@ private fun SettingsScreenPreview() {
                 ),
                 onNavigateBack = {},
                 onThemeModeSelected = {},
+                onWaypointSizeSelected = {},
                 onLanguageSelected = {},
                 onMeasurementSystemSelected = {},
                 onSyncEnabledChanged = {},
@@ -376,6 +386,7 @@ data class SettingsUiState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val selectedLanguage: AppLanguage = AppLanguage.ENGLISH,
     val measurementSystem: MeasurementSystem = MeasurementSystem.METRIC,
+    val waypointSize: WaypointSize = WaypointSize.MEDIUM,
     val syncEnabled: Boolean = true,
     val syncWifiOnly: Boolean = true,
     val syncPhotos: Boolean = true,
@@ -391,6 +402,7 @@ data class SettingsScreenParams(
     val uiState: SettingsUiState,
     val onNavigateBack: () -> Unit,
     val onThemeModeSelected: (ThemeMode) -> Unit,
+    val onWaypointSizeSelected: (WaypointSize) -> Unit,
     val onLanguageSelected: (AppLanguage) -> Unit,
     val onMeasurementSystemSelected: (MeasurementSystem) -> Unit,
     val onSyncEnabledChanged: (Boolean) -> Unit,
