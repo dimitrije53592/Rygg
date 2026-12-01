@@ -140,8 +140,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    implementation(libs.kxml2)
-
     implementation(libs.maplibre.compose) {
         // Use the OpenGL renderer instead of the default Vulkan backend, which
         // SIGSEGVs on surface teardown on many devices.

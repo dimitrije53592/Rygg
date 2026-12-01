@@ -24,7 +24,6 @@ coroutinesPlayServices = "1.10.2"
 playServicesLocation = "21.3.0"
 ktlint = "14.2.0"
 junit = "4.13.2"
-kxml2 = "2.3.0"
 coreSplashscreen = "1.0.1"
 graphicsShapes = "1.0.1"
 maplibreCompose = "0.13.1"
@@ -73,7 +72,6 @@ kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "ko
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
-kxml2 = { group = "net.sf.kxml", name = "kxml2", version.ref = "kxml2" }
 maplibre-compose = { group = "org.maplibre.compose", name = "maplibre-compose", version.ref = "maplibreCompose" }
 aboutlibraries-core = { group = "com.mikepenz", name = "aboutlibraries-core", version.ref = "aboutLibraries" }
 reorderable = { group = "sh.calvin.reorderable", name = "reorderable", version.ref = "reorderable" }
