@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.aboutlibraries)
 }
@@ -28,13 +29,13 @@ if (isReleaseTaskRequested && !hasReleaseKeystore) {
 }
 
 android {
-    namespace = "com.dimitrijeilic.rygg"
+    namespace = "com.beyondperception.rygg"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.dimitrijeilic.rygg"
+        applicationId = "com.beyondperception.rygg"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -53,7 +54,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = false
+        }
         release {
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = true
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -123,6 +128,7 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.storage)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
@@ -133,8 +139,6 @@ dependencies {
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-
-    implementation(libs.kxml2)
 
     implementation(libs.maplibre.compose) {
         // Use the OpenGL renderer instead of the default Vulkan backend, which
